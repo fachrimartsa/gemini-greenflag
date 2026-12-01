@@ -1,15 +1,13 @@
 (()=>{
-/* ===== UBAH DI SINI ===== */
 const CONFIG={
-  wa:'',   // nomor WA kamu, format 628xxxxxxxxxx (kalau kosong, penerima memilih kontaknya sendiri)
-  pesan:'Halo, saya bersedia mengosongkan jadwal saya pada tanggal 18-20 Desember 😌'
+  wa:'6289525428086',
+  pesan:'haloo fachri!!, aku bersedia mengosongkan jadwal tanggal 18-20 Desember 😌'
 };
-/* ======================== */
+
 const $=s=>document.querySelector(s),R=(a,b)=>a+Math.random()*(b-a),page=document.body.dataset.page;
 const clean=document.body.classList.contains('clean');
 const order=['index','ujian','hasil','amplop','final'],idx=order.indexOf(page);
 
-/* ---------- kunci langkah: tidak bisa loncat halaman ---------- */
 const ss={get(){try{return +sessionStorage.getItem('step')||0}catch(e){return null}},set(v){try{sessionStorage.setItem('step',v)}catch(e){}}};
 const unlock=n=>{const c=ss.get();if(c!==null&&n>c)ss.set(n)};
 const cur=ss.get();if(cur!==null&&idx>cur){location.replace('index.html');return}
@@ -17,7 +15,6 @@ const nav=u=>{document.body.classList.add('out');setTimeout(()=>location.href=u,
 addEventListener('pageshow',()=>document.body.classList.remove('out'));
 document.querySelectorAll('.dots span').forEach((el,i)=>el.classList.toggle('on',i===idx));
 
-/* ---------- efek latar ---------- */
 const cv=document.createElement('canvas');cv.id='fx';document.body.prepend(cv);
 const ctx=cv.getContext('2d');let W,H,dpr;const snow=[],fl=[],bits=[];
 function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -49,7 +46,6 @@ if(!clean){requestAnimationFrame(loop);
 }
 const say=t=>window.say&&window.say(t);
 
-/* ---------- 1. syarat & ketentuan ---------- */
 if(page==='index'){
   const cbs=[...document.querySelectorAll('.chk input')],go=$('#go'),lock=$('#lock');
   const upd=()=>{const ok=cbs.every(c=>c.checked);go.disabled=!ok;
@@ -58,14 +54,13 @@ if(page==='index'){
   go.onclick=()=>{if(!upd())return;unlock(1);nav('ujian.html')};
 }
 
-/* ---------- 2. ujian kelayakan ---------- */
 if(page==='ujian'){
   const Q=[
-    {q:'Siapakah Gemini paling greenflag di dunia?',o:['Fachri','Fachriii','FACHRI','Semua Benar']},
-    {q:'Makanan favorit kamu apa?',o:['Wingz O Wingz','Ayam Serundeng','Ayam Kremes'],other:1},
-    {q:'Tingkat kegantengan/kecantikan kamu hari ini?',o:['Tinggi','Tinggi Banget','Sangat Tinggi','Tidak Perlu Diragukan Lagi']},
-    {q:'Jika terdapat sebuah amplop rahasia di depanmu, apa yang akan kamu lakukan?',o:['Dibuka','Dibuka Perlahan','Dibuka Dengan Hati-hati','Langsung Dibuka']},
-    {q:'Menurut kamu, seberapa penting tanggal di kalender?',o:['Penting','Sangat Penting','Bisa Jadi Sangat Penting','Tergantung Tanggalnya']}];
+    {q:'Apa Makanan Favorit Kamu?',o:['Wingz O Wingz','Ayam Serundeng','Ayam Kremes'],other:1},
+    {q:'Apa Warna Favorit Kamu?',o:['Pink','Hitam','Kuning','Semua Benar']},
+    {q:'Apa Yang Menarik Dari Diri Kamu?',o:['Lucu','Cantik','Pintar','Semua Benar']},
+    {q:'Tingkat Kecantikan Kamu Hari Ini?',o:['Tinggi','Tinggi Banget','Sangat Tinggi','Tidak Perlu Diragukan Lagi']},
+    {q:'Siapakah Gemini Paling Green Flag Yang Kamu Kenal?',o:['Fachri','Fachriii','FACHRI','Semua Benar']}];
   const box=$('#qs'),sub=$('#submit'),prog=$('#prog');
   box.innerHTML=Q.map((x,i)=>`<section class="card"><span class="tag">Pertanyaan ${i+1}</span><h3>${x.q}</h3>${x.o.map(t=>`<label class="opt"><input type="radio" name="q${i}"><span>${t}</span></label>`).join('')}${x.other?`<label class="opt"><input type="radio" name="q${i}"><span>Lainnya:</span><input class="other" type="text" maxlength="40" aria-label="Jawaban lainnya"></label>`:''}</section>`).join('');
   const upd=()=>{document.querySelectorAll('.opt').forEach(l=>l.classList.toggle('sel',l.querySelector('input[type=radio]').checked));
@@ -77,7 +72,6 @@ if(page==='ujian'){
   sub.onclick=()=>{unlock(2);nav('hasil.html')};
 }
 
-/* ---------- 3. hasil ujian ---------- */
 if(page==='hasil'){
   const L=['Memeriksa jawaban...','Menghubungi panitia...','Menghubungi bagian validasi...','Menghubungi pihak terkait...','Jawaban ditemukan.'];
   const steps=$('#steps'),fill=$('#fill');
@@ -95,7 +89,6 @@ if(page==='hasil'){
   $('#open').onclick=()=>nav('amplop.html');
 }
 
-/* ---------- 4. isi amplop ---------- */
 if(page==='amplop'){
   const env=$('#env');
   setTimeout(()=>{env.classList.add('open');const r=env.getBoundingClientRect();burst(r.left+r.width/2,r.top,20,300)},700);
@@ -105,20 +98,14 @@ if(page==='amplop'){
   $('#next').onclick=()=>nav('final.html');
 }
 
-/* ---------- 5. pertanyaan terakhir ---------- */
 if(page==='final'){
   const wa=`https://wa.me/${CONFIG.wa}?text=${encodeURIComponent(CONFIG.pesan)}`;
-  const yes=$('#yes'),maybe=$('#maybe'),no=$('#no'),modal=$('#modal'),ok=$('#ok');
-  [yes,maybe].forEach(b=>b.onclick=()=>{yes.disabled=maybe.disabled=true;b.textContent='Mengalihkan ke WhatsApp… 💬';setTimeout(()=>{location.href=wa},600)});
-  const MSG=['Error 403: Pilihan tidak tersedia.','Sistem mendeteksi jawaban yang tidak valid.'];let n=0;
-  const move=()=>{const w=no.offsetWidth,h=no.offsetHeight,W=innerWidth,H=innerHeight;
-    const others=[yes,maybe].map(b=>b.getBoundingClientRect());let x,t,good=false;
+  const yes=$('#yes'),no=$('#no');
+  yes.onclick=()=>{yes.disabled=true;yes.textContent='Mengalihkan ke WhatsApp… 💬';setTimeout(()=>{location.href=wa},600)};
+  const move=()=>{const w=no.offsetWidth,h=no.offsetHeight,W=innerWidth,H=innerHeight,r=yes.getBoundingClientRect();let x,t,good=false;
     for(let k=0;k<60&&!good;k++){x=R(12,Math.max(20,W-w-12));t=R(70,Math.max(100,H-h-30));
-      good=others.every(r=>x>r.right+30||x+w<r.left-30||t>r.bottom+30||t+h<r.top-30)}
+      good=x>r.right+30||x+w<r.left-30||t>r.bottom+30||t+h<r.top-30}
     no.style.width=w+'px';no.style.position='fixed';no.style.left=x+'px';no.style.top=t+'px'};
-  no.onclick=()=>{$('#mt').textContent=MSG[n++%MSG.length];modal.classList.remove('hide');ok.focus();move()};
-  const close=()=>{modal.classList.add('hide');yes.focus()};
-  ok.onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.classList.contains('hide'))close()});
+  no.onclick=move;
 }
 })();
