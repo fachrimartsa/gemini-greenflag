@@ -3,23 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Untukmu, Naca 💌</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<title>Syarat & Ketentuan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="index">
 <main class="wrap">
-  <h1>Hai, <span data-nama></span> 💌</h1>
-  <p>Ada surat kecil buat kamu. Buka dulu ya…</p>
-  <div class="env" id="env" role="button" tabindex="0" aria-label="Buka surat">
-    <div class="letter"><span>Untuk <span data-nama></span> 💗</span><small>18 – 20 Desember</small></div>
-    <div class="pocket"></div><div class="flap"></div><div class="seal">🎀</div>
-  </div>
-  <div id="msg" class="card hide">
-    <p>Desember itu paling pas buat jalan hangat berdua. Boleh nggak aku ajak kamu keluar tanggal <b>18–20 Desember</b>? 🎄</p><br>
-    <a class="btn" href="rencana.html">Lihat rencananya →</a>
-  </div>
+  <h2>Syarat & Ketentuan 📜</h2>
+  <p>Sebelum melanjutkan, harap menyetujui seluruh syarat berikut:</p>
+  <section class="card terms">
+    <label class="chk"><input type="checkbox"><span>Tidak panik</span></label>
+    <label class="chk"><input type="checkbox"><span>Tidak kabur</span></label>
+    <label class="chk"><input type="checkbox"><span>Membaca sampai akhir</span></label>
+    <label class="chk"><input type="checkbox"><span>Tidak menutup website secara tiba-tiba</span></label>
+    <label class="chk"><input type="checkbox"><span>Tidak marah kepada pembuat website ini setelah mengetahui isi pesannya</span></label>
+  </section>
+  <p class="note"><b>Catatan:</b> Seluruh syarat wajib dicentang untuk melanjutkan.</p>
+  <p class="note" id="lock">🔒 Tombol lanjut baru aktif setelah semua checklist diisi.</p>
+  <button class="btn" id="go" disabled>Saya Setuju &amp; Bertanggung Jawab</button>
 </main>
-<div class="dots" role="img" aria-label="Langkah"><span></span><span></span><span></span><span></span></div>
-<script src="app.js"></script>
+<div class="dots" role="img" aria-label="Langkah"><span></span><span></span><span></span><span></span><span></span></div>
+<script src="js/app.js"></script>
 </body></html>
