@@ -62,6 +62,17 @@ small{font-weight:500}
 @keyframes spin{to{rotate:360deg}}
 .pbar{height:16px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin-top:14px}
 .pbar i{display:block;height:100%;width:0;background:var(--yel);transition:width 1s linear}
+/* 3b. game */
+body[data-page=game] .wrap{padding:76px 16px 56px;gap:14px}
+body[data-page=game] .col{gap:14px}
+body[data-page=game] .mascot{display:none}
+.hud{display:flex;justify-content:space-between;width:min(380px,100%);font-weight:600;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:6px 18px;box-shadow:3px 3px 0 var(--ink)}
+.stage{position:relative;width:min(380px,100%);height:clamp(280px,calc(100svh - 330px),460px);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;background:var(--cream)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:ew-resize}
+.ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(255,217,232,.88)}
+.ov .card{display:flex;flex-direction:column;gap:14px;align-items:center;padding:18px}
+.shake{animation:shake .35s}
+@keyframes shake{20%{translate:-8px 0}40%{translate:8px 0}60%{translate:-5px 0}80%{translate:5px 0}}
 /* 4. amplop & surat */
 .env{position:relative;width:min(280px,72vw);height:180px;margin-top:80px;animation:bob 3s ease-in-out infinite;filter:drop-shadow(5px 5px 0 var(--ink));transition:opacity .6s,transform .6s}
 @keyframes bob{50%{translate:0 -10px}}
@@ -90,9 +101,4 @@ small{font-weight:500}
 .q{font-size:clamp(20px,4vw,26px);font-weight:600;max-width:560px}
 .opts{display:flex;flex-direction:column;gap:14px;width:min(330px,100%);margin-top:6px}
 #no{z-index:6;transition:left .35s,top .35s,transform .15s,box-shadow .15s}
-.modal{position:fixed;inset:0;z-index:20;background:rgba(26,26,26,.5);display:flex;align-items:center;justify-content:center;padding:20px}
-.win{width:min(360px,100%);background:var(--cream);border:3px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;text-align:center}
-.win .mbar{background:var(--ink);color:var(--yel);font-weight:600;padding:8px 14px;text-align:left}
-.win p{padding:22px 20px 14px;margin:0 auto}
-.win .btn{margin:0 0 20px;padding:8px 30px}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
